@@ -80,4 +80,4 @@ async function generateSummary(messageRows, tenant) {
     };
 }
 
-module.exports = { generateSummary };
+module.exports = { generateSummary, formatMessage, truncate, MAX_MESSAGES };
