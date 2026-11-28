@@ -1,0 +1,16 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored.
+
+region = "eu-central-1"
+
+# Your public IP, find it with: curl -s https://checkip.amazonaws.com
+allowed_ssh_cidrs = ["203.0.113.7/32"]
+
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
+
+# instance_type       = "t3.micro"   # use "t2.micro" if t3.micro isn't free-tier in your region
+# root_volume_size_gb = 20
+# swap_size_gb        = 2
+# use_elastic_ip      = true
+
+# Email alert if the month's spend goes (or is forecast to go) over $1.
+# budget_alert_email = "you@example.com"
