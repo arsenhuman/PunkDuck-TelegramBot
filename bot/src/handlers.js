@@ -312,4 +312,11 @@ function formatPeriodLabel(start, end) {
     return `from ${fmt(start)} to ${fmt(end)}`;
 }
 
-module.exports = { registerHandlers };
+module.exports = {
+    registerHandlers,
+    // exported for tests
+    extractContent,
+    resolvePeriodStart,
+    parsePeriodArg,
+    formatPeriodLabel,
+};

@@ -3,3 +3,11 @@ node_modules
 bot/node_modules
 ansible/inventory.ini
 
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfvars
+!terraform/*.tfvars.example
+terraform/crash.log

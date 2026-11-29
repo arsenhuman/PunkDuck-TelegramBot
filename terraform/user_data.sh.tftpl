@@ -1,0 +1,18 @@
+#!/bin/bash
+# First-boot setup. Docker and the bot itself are installed by Ansible.
+set -euo pipefail
+
+# Swap: the free-tier instance has 1 GB RAM, not enough for `docker build` + Postgres.
+if [ ! -f /swapfile ]; then
+  fallocate -l ${swap_size_gb}G /swapfile
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  echo 'vm.swappiness=10' > /etc/sysctl.d/99-swappiness.conf
+  sysctl -p /etc/sysctl.d/99-swappiness.conf
+fi
+
+# Ansible needs python3; Ubuntu ships it, this just makes sure.
+apt-get update -y
+apt-get install -y python3
